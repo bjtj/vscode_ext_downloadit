@@ -1,7 +1,15 @@
+PUBLISHER=$(shell jq -r .publisher package.json)
+
 all: package
 
 install:
 	npm install
+
+login:
+	vsce login $(PUBLISHER)
+
+compile:
+	npm run compile
 
 package:
 	vsce package
@@ -12,4 +20,4 @@ publish:
 clean:
 	rm -rf *.vsix
 
-.PHONY: all install package publish clean
+.PHONY: all install login compile package publish clean

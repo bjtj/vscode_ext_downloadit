@@ -58,7 +58,7 @@ export function activate(context: vscode.ExtensionContext) {
 		return mergeArrayBuffers(chunks);
 	}
 
-	function mergeArrayBuffers(buffers: ArrayBuffer[]) {
+	function mergeArrayBuffers(buffers: Uint8Array[]) {
 		let totalLength = buffers.reduce((prev, curr) => prev + curr.byteLength, 0);
 		let merged = new Uint8Array(totalLength);
 		let offset = 0;
@@ -176,7 +176,7 @@ export function activate(context: vscode.ExtensionContext) {
 			})
 			.then(arrayBuffer => {
 				byteLength = arrayBuffer.byteLength;
-				return writeFile(destPath!, Buffer.from(arrayBuffer));
+				return writeFile(destPath!, new Uint8Array(arrayBuffer));
 			})
 			.then(() => {
 				message = `Completed: "${destPath}" (${byteLength.toLocaleString()} bytes)`;

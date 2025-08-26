@@ -18,7 +18,7 @@
     "commands": [
       {
         "command": "downloadit.download",
-        "title": "Download It",
+        "title": "Download File Here (from URL)",
         "icon": "./assets/icon.svg"
       }
     ],
