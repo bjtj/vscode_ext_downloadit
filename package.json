@@ -3,7 +3,7 @@
   "displayName": "Download It",
   "description": "Download file from URL to local folder",
   "icon": "./assets/icon_vscode.png",
-  "version": "0.0.2",
+  "version": "1.0.0",
   "publisher": "bjtj",
   "repository": "https://github.com/bjtj/vscode_ext_downloadit",
   "engines": {
@@ -38,7 +38,10 @@
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src --ext ts",
-    "test": "node ./out/test/runTest.js"
+    "test": "node ./out/test/runTest.js",
+    "login": "vsce login bjtj",
+    "package": "vsce package",
+    "publish": "vsce publish"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.3",
@@ -52,8 +55,5 @@
     "glob": "^10.3.10",
     "mocha": "^10.2.0",
     "typescript": "^5.2.2"
-  },
-  "dependencies": {
-    "downloadit": "file:"
   }
 }
