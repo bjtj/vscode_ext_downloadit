@@ -9,7 +9,8 @@ export async function run(): Promise<void> {
 		color: true
 	});
 
-	const testsRoot = path.resolve(__dirname, '..');
+	// Node security tests run separately; only load VS Code integration tests here.
+	const testsRoot = __dirname;
 	const files = await glob('**/**.test.js', { cwd: testsRoot });
 
 	// Add files to the test suite
